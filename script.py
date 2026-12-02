@@ -1,3 +1,4 @@
+import csv
 import requests
 import os
 import time
@@ -32,3 +33,14 @@ while 'next_url' in data:
         tickers.append(ticker)
 
 print(len(tickers))
+
+FIELDS = ['ticker', 'name', 'market', 'locale', 'primary_exchange', 'type',
+          'active', 'currency_name', 'cik', 'composite_figi', 'share_class_figi',
+          'last_updated_utc']
+
+with open('tickers.csv', 'w', newline='', encoding='utf-8') as f:
+    writer = csv.DictWriter(f, fieldnames=FIELDS, extrasaction='ignore')
+    writer.writeheader()
+    writer.writerows(tickers)
+
+print('Written to tickers.csv')
